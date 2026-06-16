@@ -109,7 +109,18 @@
             body: JSON.stringify(payload),
         })
             .then(async (response) => {
-                const data = await response.json().catch(() => ({}));
+                const contentType = response.headers.get('content-type') || '';
+                const data = contentType.includes('application/json')
+                    ? await response.json().catch(() => ({}))
+                    : {};
+
+                if (!contentType.includes('application/json')) {
+                    throw {
+                        type: 'general',
+                        message: 'El servidor no respondió correctamente. Comprueba que accedes por la URL del sitio (no abriendo el archivo HTML directamente).',
+                    };
+                }
+
                 if (!response.ok || !data.ok) {
                     if (Array.isArray(data.errors) && data.errors.length) {
                         throw { type: 'validation', errors: data.errors };

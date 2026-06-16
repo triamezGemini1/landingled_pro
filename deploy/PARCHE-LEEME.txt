@@ -1,0 +1,25 @@
+================================================================================
+  PARCHE — Formulario de solicitudes (dominoled_pro)
+  Fecha: junio 2026
+================================================================================
+
+PROBLEMA:
+  Al enviar el formulario aparecia:
+  "No se pudo procesar la solicitud. Intenta nuevamente en unos minutos."
+
+CAUSA:
+  .htaccess forzaba HTTPS tambien en localhost, rompiendo el POST a la API.
+
+ARCHIVOS INCLUIDOS EN ESTE PARCHE:
+  .htaccess       — HTTPS solo en produccion (no en localhost)
+  form-handler.js — Mejor mensaje si el servidor no devuelve JSON
+
+INSTALACION (si ya tienes la app en el servidor):
+  1. Sube estos 2 archivos a html_public/dominoled_pro/ (reemplazar los existentes)
+  2. No necesitas tocar la base de datos
+  3. Prueba el formulario en index.html
+
+INSTALACION NUEVA (servidor sin la app):
+  Usa el ZIP completo: dominoled_pro-produccion-completo.zip
+
+================================================================================

@@ -34,4 +34,9 @@
    - NO subir config.local.php a Git.
    - El archivo .htaccess bloquea acceso a config/, lib/, database/ y vendor/.
 
+7. DOCUMENTACION
+   - Usuarios (gerencia, marketing): docs/guia-usuario.md
+   - Tecnicos (desarrollo, hosting):     docs/guia-tecnica.md
+   - Indice general:                     README.md
+
 ================================================================================

@@ -4,9 +4,11 @@
     RewriteRule ^(config|lib|database|vendor)(/|$) - [F,L]
 </IfModule>
 
-# Forzar HTTPS en producción
+# Forzar HTTPS en producción (excepto desarrollo local)
 <IfModule mod_rewrite.c>
     RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} !^localhost(:\d+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:\d+)?$ [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
