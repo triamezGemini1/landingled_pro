@@ -19,3 +19,7 @@ desktop.ini
 
 # Paquetes de despliegue generados
 /deploy/*.zip
+
+# Imágenes subidas en inventario (solo estructura en git)
+/uploads/inventario/*
+!/uploads/inventario/.gitkeep

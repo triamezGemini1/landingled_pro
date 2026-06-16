@@ -6,17 +6,7 @@
     <title>La Estación del Dominó | Dark Pro</title>
     <meta name="description" content="Torneos de dominó de alto rendimiento para empresas. Blindaje legal ante INPSASEL con Dossier de Cumplimiento Recreativo llave en mano.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: { red: '#e11d48', black: '#000000', blue: '#1e3a8a', yellow: '#fbbf24' }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../../tailwind.config.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -117,8 +107,8 @@
     <section id="problema" class="py-24 bg-slate-900">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-                <h2 class="text-3xl font-bold text-white">Dilema / Solución</h2>
-                <p class="text-slate-400">Los eventos deportivos tradicionales agudizan la crisis presupuestaria y logística.</p>
+                <h2 class="text-3xl font-bold text-white">El Gran Dilema de las Gerencias Modernas</h2>
+                <p class="text-slate-400">Los eventos deportivos tradicionales en campos externos agudizan la crisis presupuestaria y logística debido a tres factores críticos.</p>
             </div>
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="bg-slate-800 p-7 rounded-2xl border border-slate-700 space-y-4 hover:border-brand-red/50 transition-colors group">
@@ -224,42 +214,50 @@
                 <h2 class="text-3xl font-bold text-white">Agenda tu Diagnóstico Logístico</h2>
                 <p class="text-slate-400">5 minutos es todo lo que necesitas para comenzar.</p>
             </div>
-            <form class="space-y-5">
+            <form id="cotizar-form" class="space-y-5" novalidate>
+                <div id="form-errors" class="hidden bg-red-950/50 border border-red-800 text-red-200 p-4 rounded-xl text-sm"></div>
+                <div id="form-success" class="hidden bg-slate-800 border border-slate-700 text-white p-6 rounded-xl text-sm text-center space-y-2"></div>
                 <div class="grid sm:grid-cols-2 gap-5">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Nombre de la Empresa</label>
-                        <input type="text" placeholder="Corporación Venezolana S.A." class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors">
+                        <input id="nombreEmpresa" type="text" placeholder="Corporación Venezolana S.A." class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors" required>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Nombre y Cargo</label>
-                        <input type="text" placeholder="Gerente de Gestión Humana" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors">
+                        <input id="nombreContacto" type="text" placeholder="Gerente de Gestión Humana" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors" required>
                     </div>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-5">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Tamaño de Nómina</label>
-                        <select class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:border-brand-red focus:outline-none transition-colors">
+                        <select id="tamanoNomina" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:border-brand-red focus:outline-none transition-colors" required>
                             <option value="">Seleccionar rango...</option>
-                            <option>Menos de 50 empleados</option>
-                            <option>Entre 50 y 150 empleados</option>
-                            <option>Más de 150 empleados</option>
+                            <option value="1">Menos de 50 empleados</option>
+                            <option value="2">Entre 50 y 150 empleados</option>
+                            <option value="3">Más de 150 empleados</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">WhatsApp / Teléfono</label>
-                        <input type="tel" placeholder="+58 412..." class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors">
+                        <input id="telefono" type="tel" placeholder="+58 412..." class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors" required>
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Correo Electrónico</label>
-                    <input type="email" placeholder="gerencia@empresa.com" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors">
+                    <input id="correo" type="email" placeholder="gerencia@empresa.com" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors" required>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Comentarios</label>
-                    <textarea rows="3" placeholder="Sedes disponibles, horarios preferidos…" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors resize-none"></textarea>
+                    <label for="comentariosAdicionales" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Comentarios</label>
+                    <textarea id="comentariosAdicionales" name="comentariosAdicionales" rows="3" maxlength="500" placeholder="Sedes disponibles, horarios preferidos…" class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-600 focus:border-brand-red focus:outline-none transition-colors resize-none"></textarea>
                 </div>
-                <button type="submit" class="w-full bg-brand-red hover:bg-red-700 text-white py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-all shadow-xl shadow-red-900/30">
-                    Solicitar Propuesta Personalizada Llave en Mano
+                <button type="submit" id="form-submit-btn" class="w-full bg-brand-red hover:bg-red-700 text-white py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-all shadow-xl shadow-red-900/30 flex items-center justify-center gap-2">
+                    <span id="form-submit-spinner" class="hidden">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                    </span>
+                    <span id="form-submit-label">Solicitar Propuesta Personalizada Llave en Mano</span>
                 </button>
             </form>
         </div>
@@ -272,6 +270,7 @@
         </div>
     </footer>
 
+    <script src="../../form-handler.js"></script>
     <script>
         lucide.createIcons();
         const btn = document.getElementById('mobile-menu-btn');

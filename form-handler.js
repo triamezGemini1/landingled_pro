@@ -1,4 +1,9 @@
 (function () {
+    const script = document.currentScript;
+    const apiUrl = script
+        ? new URL('api/submit-solicitud.php', script.src).href
+        : 'api/submit-solicitud.php';
+
     const form = document.getElementById('cotizar-form');
     const errorsBox = document.getElementById('form-errors');
     const successBox = document.getElementById('form-success');
@@ -101,7 +106,7 @@
 
         setLoading(true);
 
-        fetch('api/submit-solicitud.php', {
+        fetch(apiUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

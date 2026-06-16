@@ -28,7 +28,14 @@
 5. PROBAR
    - Selector de versiones:  .../dominoled_pro/versiones.html
    - Landing principal:       .../dominoled_pro/index.html
+   - Panel CRM (admin):       .../dominoled_pro/admin/
    - API formulario:          POST .../dominoled_pro/api/submit-solicitud.php
+
+5b. ACTUALIZACION (si ya tenias la BD creada)
+   - Ejecutar en phpMyAdmin, en orden:
+     database/migrations/002_inventario_presupuestos.sql
+     database/migrations/003_inventario_imagenes.sql
+   - Crear carpeta escribible: uploads/inventario/ (permisos 755 o 775)
 
 6. SEGURIDAD
    - NO subir config.local.php a Git.
