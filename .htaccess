@@ -1,0 +1,21 @@
+# Bloquear acceso web a carpetas sensibles
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|lib|database|vendor)(/|$) - [F,L]
+</IfModule>
+
+# Forzar HTTPS en producción
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Página por defecto
+DirectoryIndex index.html index.php
+
+# Proteger archivos de configuración si quedan expuestos
+<FilesMatch "^(config\.local\.php|composer\.(json|lock))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

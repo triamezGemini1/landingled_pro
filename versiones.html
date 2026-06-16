@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Estación del Dominó | Selector de versiones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+    <main class="max-w-3xl mx-auto px-6 py-16 space-y-10">
+        <header class="text-center space-y-4">
+            <img src="assets/logo5.png" alt="La Estación del Dominó" class="h-14 mx-auto object-contain">
+            <h1 class="text-2xl font-bold">Landing pages — La Estación del Dominó</h1>
+            <p class="text-slate-500 text-sm">Elige la versión a visualizar o usa la landing principal con formulario conectado al CRM.</p>
+        </header>
+
+        <div class="space-y-3">
+            <a href="index.html" class="flex items-center justify-between p-5 bg-white border-2 border-rose-200 rounded-xl hover:border-rose-500 hover:shadow-md transition-all group">
+                <div>
+                    <p class="font-bold text-rose-600 group-hover:text-rose-700">Landing principal (producción)</p>
+                    <p class="text-xs text-slate-500 mt-1">Formulario activo · API · Dossier LOPCYMAT</p>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Recomendada</span>
+            </a>
+
+            <a href="src/v1-minimalista/" class="block p-5 bg-white border border-slate-200 rounded-xl hover:border-slate-400 hover:shadow-sm transition-all">
+                <p class="font-semibold">v1 — Minimalista</p>
+                <p class="text-xs text-slate-500 mt-1">Fondo blanco, tipografía limpia, máximo espacio en blanco</p>
+            </a>
+
+            <a href="src/v2-dark-pro/" class="block p-5 bg-slate-900 border border-slate-700 rounded-xl hover:border-rose-500 hover:shadow-md transition-all text-white">
+                <p class="font-semibold">v2 — Dark Pro</p>
+                <p class="text-xs text-slate-400 mt-1">Tema oscuro slate-950, acentos rojos institucionales</p>
+            </a>
+
+            <a href="src/v3-institucional/" class="block p-5 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-sm transition-all">
+                <p class="font-semibold">v3 — Institucional FVD</p>
+                <p class="text-xs text-slate-500 mt-1">Banda tricolor, doble columna, trayectoria FVD</p>
+            </a>
+
+            <a href="src/v4-conversion/" class="block p-5 bg-white border border-slate-200 rounded-xl hover:border-rose-500 hover:shadow-sm transition-all">
+                <p class="font-semibold">v4 — Conversión</p>
+                <p class="text-xs text-slate-500 mt-1">Bloques de color, CTAs full-width, alta densidad</p>
+            </a>
+        </div>
+
+        <p class="text-center text-xs text-slate-400">&copy; 2026 La Estación del Dominó</p>
+    </main>
+</body>
+</html>

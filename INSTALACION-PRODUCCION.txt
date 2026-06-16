@@ -1,0 +1,37 @@
+================================================================================
+  LA ESTACION DEL DOMINO — INSTALACION EN PRODUCCION
+  Dominio: laestaciondeldomino.com
+  Carpeta: html_public/dominoled_pro
+================================================================================
+
+1. SUBIR ARCHIVOS
+   - Descomprime este ZIP dentro de: html_public/dominoled_pro/
+   - Debe quedar index.html en la raiz de dominoled_pro (no dentro de otra carpeta).
+
+2. BASE DE DATOS (cPanel > phpMyAdmin)
+   - Crear base de datos MySQL y usuario con permisos.
+   - Importar: database/schema.sql
+
+3. CONFIGURACION
+   - Copiar: config/config.production.php.example
+   - Renombrar a: config/config.local.php
+   - Editar credenciales MySQL, SMTP y base_url.
+
+   URLs posibles (usa la que funcione en tu hosting):
+   - https://laestaciondeldomino.com/dominoled_pro
+   - https://laestaciondeldomino.com/html_public/dominoled_pro
+
+4. COMPOSER (solo si falta la carpeta vendor/)
+   cd html_public/dominoled_pro
+   composer install --no-dev
+
+5. PROBAR
+   - Selector de versiones:  .../dominoled_pro/versiones.html
+   - Landing principal:       .../dominoled_pro/index.html
+   - API formulario:          POST .../dominoled_pro/api/submit-solicitud.php
+
+6. SEGURIDAD
+   - NO subir config.local.php a Git.
+   - El archivo .htaccess bloquea acceso a config/, lib/, database/ y vendor/.
+
+================================================================================

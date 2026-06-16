@@ -16,3 +16,6 @@ desktop.ini
 # Logs y caché
 *.log
 .cache/
+
+# Paquetes de despliegue generados
+/deploy/*.zip

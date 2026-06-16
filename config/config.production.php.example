@@ -1,0 +1,39 @@
+<?php
+/**
+ * Plantilla para producción en laestaciondeldomino.com
+ *
+ * En el servidor (carpeta html_public/dominoled_pro):
+ * 1. Copia este archivo como config/config.local.php
+ * 2. Completa credenciales de MySQL y SMTP del hosting
+ * 3. NO subas config.local.php a Git
+ */
+return [
+    'db' => [
+        'host' => '127.0.0.1',           // o el host que indique tu proveedor (ej. localhost)
+        'port' => 3306,
+        'name' => 'TU_BASE_DE_DATOS',    // ej. triamez_dominoled
+        'user' => 'TU_USUARIO_MYSQL',
+        'pass' => 'TU_CLAVE_MYSQL',
+        'charset' => 'utf8mb4',
+    ],
+    'mail' => [
+        'smtp_host' => 'smtp.gmail.com', // o el SMTP de tu hosting
+        'smtp_port' => 587,
+        'smtp_user' => 'laestaciondeldomino@gmail.com',
+        'smtp_pass' => 'TU_CONTRASEÑA_DE_APLICACION_GMAIL',
+        'from_email' => 'laestaciondeldomino@gmail.com',
+        'from_name' => 'La Estación del Dominó',
+        'notify_to' => 'laestaciondeldomino@gmail.com',
+    ],
+    'admin' => [
+        'username' => 'admin',
+        'password' => 'CAMBIAR_CLAVE_SEGURA',
+    ],
+    'app' => [
+        'timezone' => 'America/Caracas',
+        // Si el docroot del dominio es html_public, la URL suele ser /dominoled_pro/
+        // Si accedes con html_public en la ruta, usa la segunda línea.
+        'base_url' => 'https://laestaciondeldomino.com/dominoled_pro',
+        // 'base_url' => 'https://laestaciondeldomino.com/html_public/dominoled_pro',
+    ],
+];

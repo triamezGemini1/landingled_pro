@@ -27,6 +27,9 @@ return [
     ],
     'app' => [
         'timezone' => 'America/Caracas',
+        // Desarrollo local (WAMP):
         'base_url' => 'http://localhost/dominoled_pro',
+        // Producción (copia config.production.php.example → config.local.php en el servidor):
+        // 'base_url' => 'https://laestaciondeldomino.com/dominoled_pro',
     ],
 ];
