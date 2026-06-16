@@ -1,0 +1,14 @@
+{
+    "name": "dominoled/pro",
+    "description": "La Estacion del Domino CRM",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Trino Amezquita",
+            "email": "laestaciondeldomino@gmail.com"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "6.9"
+    }
+}

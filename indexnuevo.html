@@ -1,0 +1,115 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Estación del Dominó PRO | Soluciones Corporativas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            red: '#e11d48', // Rojo corporativo del logo
+                            gray: '#f9fafb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased">
+
+    <!-- HEADER: Logo y Navegación -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="h-12 w-auto">
+                <img src="logo5.png" alt="La Estación del Dominó" class="h-full w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-widest text-slate-900">
+                <a href="#problema" class="hover:text-brand-red transition-all">El Dilema</a>
+                <a href="#solucion" class="hover:text-brand-red transition-all">La Solución</a>
+                <a href="#legal" class="hover:text-brand-red transition-all">Blindaje Legal</a>
+                <a href="#autoridad" class="hover:text-brand-red transition-all">Trayectoria</a>
+            </nav>
+            <a href="#cotizar" class="bg-brand-red hover:bg-black text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg transition-all hover:scale-105">
+                Evaluación
+            </a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section class="py-24 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tighter mb-6">
+                Torneos de Dominó de <span class="text-brand-red">Alto Rendimiento</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10">
+                Atiende las demandas de recreación de tu personal y blinda tu gestión ante el INPSASEL con nuestra metodología oficial.
+            </p>
+            <a href="#cotizar" class="bg-brand-red text-white px-8 py-4 rounded-xl font-bold shadow-xl hover:scale-105 transition-all">Agendar Diagnóstico de 5 Minutos</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN EL DILEMA -->
+    <section id="problema" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16">El Gran Dilema de las Gerencias</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Cards con estilo neutral -->
+                <div class="p-8 border border-slate-200 rounded-2xl">
+                    <i data-lucide="dollar-sign" class="text-brand-red w-10 h-10 mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">Alto Costo Logístico</h3>
+                    <p class="text-slate-600 text-sm">Alquileres costosos y traslado masivo que elevan el gasto operativo.</p>
+                </div>
+                <div class="p-8 border border-slate-200 rounded-2xl">
+                    <i data-lucide="trending-down" class="text-brand-red w-10 h-10 mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">Paralización Productiva</h3>
+                    <p class="text-slate-600 text-sm">Pérdida de jornadas completas o fatiga acumulada del personal.</p>
+                </div>
+                <div class="p-8 border border-slate-200 rounded-2xl">
+                    <i data-lucide="users-2" class="text-brand-red w-10 h-10 mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">Exclusión Interna</h3>
+                    <p class="text-slate-600 text-sm">Disciplinas que limitan la participación activa por edad o género.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SOLUCIÓN -->
+    <section id="solucion" class="py-20 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16">La Solución Técnica Llave en Mano</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-10">
+                Estructuramos una disciplina de deporte mental de alto rendimiento adaptada a tus espacios corporativos.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN BLINDAJE LEGAL -->
+    <section id="legal" class="py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8">Tu Escudo ante Auditorías del INPSASEL</h2>
+            <p class="text-lg opacity-80 max-w-2xl mx-auto">
+                Entregamos el Dossier de Cumplimiento Recreativo, un documento técnico-legal llave en mano que recopila la métrica exacta exigida por la ley.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN AUTORIDAD -->
+    <section id="autoridad" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-10">16 Años de Trayectoria FVD</h2>
+            <p class="text-slate-600">Respaldamos cada evento con estándares nacionales de la Federación Venezolana de Dominó.</p>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

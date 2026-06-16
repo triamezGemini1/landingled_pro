@@ -1,0 +1,32 @@
+<?php
+/**
+ * Copia este archivo como config.local.php y completa tus credenciales.
+ * NUNCA subas config.local.php a repositorios públicos.
+ */
+return [
+    'db' => [
+        'host' => '127.0.0.1',
+        'port' => 3306,
+        'name' => 'dominoled_crm',
+        'user' => 'root',
+        'pass' => '',
+        'charset' => 'utf8mb4',
+    ],
+    'mail' => [
+        'smtp_host' => 'smtp.gmail.com',
+        'smtp_port' => 587,
+        'smtp_user' => 'laestaciondeldomino@gmail.com',
+        'smtp_pass' => 'TU_CONTRASEÑA_DE_APLICACION_GMAIL',
+        'from_email' => 'laestaciondeldomino@gmail.com',
+        'from_name' => 'La Estación del Dominó',
+        'notify_to' => 'laestaciondeldomino@gmail.com',
+    ],
+    'admin' => [
+        'username' => 'admin',
+        'password' => 'cambiar_esta_clave_segura',
+    ],
+    'app' => [
+        'timezone' => 'America/Caracas',
+        'base_url' => 'http://localhost/dominoled_pro',
+    ],
+];
