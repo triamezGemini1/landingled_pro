@@ -2,22 +2,23 @@
 /**
  * Plantilla para producción en laestaciondeldomino.com
  *
- * En el servidor (carpeta html_public/dominoled_pro):
- * 1. Copia este archivo como config/config.local.php
- * 2. Completa credenciales de MySQL y SMTP del hosting
- * 3. NO subas config.local.php a Git
+ * OPCION A (recomendada): copie .env.production.example → .env en la raíz
+ * OPCION B: copie este archivo como config/config.local.php
+ *
+ * Si existen ambos, .env tiene prioridad.
+ * NO subas .env ni config.local.php a Git.
  */
 return [
     'db' => [
-        'host' => '127.0.0.1',           // o el host que indique tu proveedor (ej. localhost)
+        'host' => 'localhost',           // en cPanel suele ser localhost
         'port' => 3306,
-        'name' => 'TU_BASE_DE_DATOS',    // ej. triamez_dominoled
-        'user' => 'TU_USUARIO_MYSQL',
+        'name' => 'laestaci2_dominoled_crm',
+        'user' => 'laestaci2_USUARIO',   // usuario MySQL del hosting (cPanel)
         'pass' => 'TU_CLAVE_MYSQL',
         'charset' => 'utf8mb4',
     ],
     'mail' => [
-        'smtp_host' => 'smtp.gmail.com', // o el SMTP de tu hosting
+        'smtp_host' => 'smtp.gmail.com',
         'smtp_port' => 587,
         'smtp_user' => 'laestaciondeldomino@gmail.com',
         'smtp_pass' => 'TU_CONTRASEÑA_DE_APLICACION_GMAIL',
@@ -28,11 +29,24 @@ return [
     'admin' => [
         'username' => 'admin',
         'password' => 'CAMBIAR_CLAVE_SEGURA',
+        'email' => 'laestaciondeldomino@gmail.com',
+    ],
+    'telegram' => [
+        'bot_token' => '',
+    ],
+    'push' => [
+        'vapid_public' => '',
+        'vapid_private' => '',
+        'vapid_subject' => 'mailto:laestaciondeldomino@gmail.com',
+    ],
+    'notificaciones' => [
+        'intervalo_recordatorio_horas' => 24,
+    ],
+    'cron' => [
+        'secret' => 'cambiar_secreto_cron_seguro',
     ],
     'app' => [
         'timezone' => 'America/Caracas',
-        // Si el docroot del dominio es html_public, la URL suele ser /dominoled_pro/
-        // Si accedes con html_public en la ruta, usa la segunda línea.
         'base_url' => 'https://laestaciondeldomino.com/dominoled_pro',
         // 'base_url' => 'https://laestaciondeldomino.com/html_public/dominoled_pro',
     ],

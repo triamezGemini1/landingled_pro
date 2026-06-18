@@ -8,16 +8,20 @@ class SolicitudService
     /** @var array */
     private $appConfig;
 
+    /** @var UsuarioService|null */
+    private $usuarioService;
+
     private static $nominaLabels = [
         '1' => 'Menos de 50 empleados',
         '2' => 'Entre 50 y 150 empleados',
         '3' => 'Más de 150 empleados',
     ];
 
-    public function __construct(PDO $pdo, array $appConfig = [])
+    public function __construct(PDO $pdo, array $appConfig = [], ?UsuarioService $usuarioService = null)
     {
         $this->pdo = $pdo;
         $this->appConfig = $appConfig;
+        $this->usuarioService = $usuarioService;
     }
 
     public static function nominaLabel($value): string
@@ -37,11 +41,19 @@ class SolicitudService
         return sprintf('SOL-%s-%05d', $year, $count);
     }
 
-    public function crearDesdeFormulario(array $data, ?string $ip, ?string $userAgent): array
+    public function crearDesdeFormulario(array $data, ?string $ip, ?string $userAgent, ?EstadoService $estadoService = null): array
     {
         $tamano = (string) ($data['tamanoNomina'] ?? '');
         if (!isset(self::$nominaLabels[$tamano])) {
             throw new InvalidArgumentException('Tamaño de nómina inválido.');
+        }
+
+        $estadoId = (int) ($data['estadoId'] ?? $data['estado_id'] ?? 0);
+        if ($estadoId <= 0) {
+            throw new InvalidArgumentException('Selecciona el estado o región de la empresa.');
+        }
+        if ($estadoService && !$estadoService->existe($estadoId)) {
+            throw new InvalidArgumentException('Estado o región no válido.');
         }
 
         $codigo = $this->generarCodigo();
@@ -50,10 +62,10 @@ class SolicitudService
         $stmt = $this->pdo->prepare(
             'INSERT INTO solicitudes (
                 codigo, nombre_empresa, nombre_contacto, tamano_nomina, tamano_nomina_label,
-                telefono, correo, comentarios, ip_origen, user_agent
+                telefono, correo, comentarios, estado_id, ip_origen, user_agent
             ) VALUES (
                 :codigo, :nombre_empresa, :nombre_contacto, :tamano_nomina, :tamano_nomina_label,
-                :telefono, :correo, :comentarios, :ip_origen, :user_agent
+                :telefono, :correo, :comentarios, :estado_id, :ip_origen, :user_agent
             )'
         );
 
@@ -66,26 +78,47 @@ class SolicitudService
             'telefono' => trim($data['telefono']),
             'correo' => trim($data['correo']),
             'comentarios' => $comentarios,
+            'estado_id' => $estadoId,
             'ip_origen' => $ip,
             'user_agent' => $userAgent ? substr($userAgent, 0, 500) : null,
         ]);
 
         $solicitudId = (int) $this->pdo->lastInsertId();
 
+        $estadoNombre = null;
+        if ($estadoService) {
+            $estado = $estadoService->obtenerPorId($estadoId);
+            $estadoNombre = $estado['nombre'] ?? null;
+        }
+
         $this->registrarInteraccion($solicitudId, [
             'tipo' => 'respuesta_inicial',
             'canal' => 'sistema',
             'asunto' => 'Registro de solicitud — ' . $codigo,
-            'mensaje' => $this->construirRegistroRecepcion($codigo, $data, self::$nominaLabels[$tamano]),
+            'mensaje' => $this->construirRegistroRecepcion($codigo, $data, self::$nominaLabels[$tamano], $estadoNombre),
             'resultado' => 'pendiente',
             'proxima_accion' => 'Realizar contacto inicial en menos de 24 horas',
             'fecha_proxima_accion' => date('Y-m-d H:i:s', strtotime('+1 day')),
             'realizado_por' => 'sistema',
         ]);
 
-        $solicitud = $this->obtenerPorId($solicitudId);
+        $this->asignarAutomaticamentePorEstado($solicitudId, $estadoId);
 
-        return $solicitud;
+        return $this->obtenerPorId($solicitudId);
+    }
+
+    private function asignarAutomaticamentePorEstado(int $solicitudId, int $estadoId): void
+    {
+        if (!$this->usuarioService) {
+            return;
+        }
+
+        $operadorId = $this->usuarioService->resolverOperadorPorEstado($estadoId);
+        if (!$operadorId) {
+            return;
+        }
+
+        $this->asignarOperador($solicitudId, $operadorId, 'sistema');
     }
 
     public function marcarEmailEnviado(int $id, bool $ok, ?string $error = null): void
@@ -102,7 +135,12 @@ class SolicitudService
 
     public function obtenerPorId(int $id): ?array
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM solicitudes WHERE id = :id');
+        $stmt = $this->pdo->prepare(
+            'SELECT s.*, e.nombre AS estado_nombre
+             FROM solicitudes s
+             LEFT JOIN estados e ON e.id = s.estado_id
+             WHERE s.id = :id'
+        );
         $stmt->execute(['id' => $id]);
         $row = $stmt->fetch();
         return $row ?: null;
@@ -110,32 +148,44 @@ class SolicitudService
 
     public function listar(array $filtros = []): array
     {
-        $sql = 'SELECT * FROM solicitudes WHERE 1=1';
+        $sql = 'SELECT s.*, u.nombre AS asignado_nombre, u.rol AS asignado_rol, e.nombre AS estado_nombre
+                FROM solicitudes s
+                LEFT JOIN usuarios u ON u.id = s.asignado_usuario_id
+                LEFT JOIN estados e ON e.id = s.estado_id
+                WHERE 1=1';
         $params = [];
 
         if (!empty($filtros['estado'])) {
-            $sql .= ' AND estado = :estado';
+            $sql .= ' AND s.estado = :estado';
             $params['estado'] = $filtros['estado'];
         }
         if (!empty($filtros['prioridad'])) {
-            $sql .= ' AND prioridad = :prioridad';
+            $sql .= ' AND s.prioridad = :prioridad';
             $params['prioridad'] = $filtros['prioridad'];
         }
         if (!empty($filtros['q'])) {
-            $sql .= ' AND (codigo LIKE :q OR nombre_empresa LIKE :q OR nombre_contacto LIKE :q OR correo LIKE :q)';
+            $sql .= ' AND (s.codigo LIKE :q OR s.nombre_empresa LIKE :q OR s.nombre_contacto LIKE :q OR s.correo LIKE :q)';
             $params['q'] = '%' . $filtros['q'] . '%';
+        }
+        if (!empty($filtros['usuario_id']) && ($filtros['rol'] ?? '') === 'admin_regional') {
+            $sql .= ' AND (
+                s.asignado_usuario_id = :usuario_id
+                OR (s.asignado_usuario_id IS NULL AND s.estado_id = :estado_usuario_id)
+            )';
+            $params['usuario_id'] = (int) $filtros['usuario_id'];
+            $params['estado_usuario_id'] = (int) ($filtros['estado_usuario_id'] ?? 0);
         }
 
         $sql .= ' ORDER BY
-            CASE prioridad
+            CASE s.prioridad
                 WHEN "urgente" THEN 1
                 WHEN "alta" THEN 2
                 WHEN "media" THEN 3
                 ELSE 4
             END,
-            proximo_seguimiento IS NULL,
-            proximo_seguimiento ASC,
-            created_at DESC';
+            s.proximo_seguimiento IS NULL,
+            s.proximo_seguimiento ASC,
+            s.created_at DESC';
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
@@ -149,19 +199,32 @@ class SolicitudService
             throw new RuntimeException('Solicitud no encontrada.');
         }
 
+        $asignadoId = isset($data['asignado_usuario_id']) && $data['asignado_usuario_id'] !== ''
+            ? (int) $data['asignado_usuario_id']
+            : null;
+
         $stmt = $this->pdo->prepare(
             'UPDATE solicitudes SET
                 estado = :estado,
                 prioridad = :prioridad,
+                asignado_usuario_id = :asignado_usuario_id,
                 asignado_a = :asignado_a,
                 proximo_seguimiento = :proximo_seguimiento
              WHERE id = :id'
         );
 
+        $asignadoNombre = null;
+        if ($asignadoId) {
+            $uStmt = $this->pdo->prepare('SELECT nombre FROM usuarios WHERE id = :id');
+            $uStmt->execute(['id' => $asignadoId]);
+            $asignadoNombre = $uStmt->fetchColumn() ?: null;
+        }
+
         $stmt->execute([
             'estado' => $data['estado'],
             'prioridad' => $data['prioridad'],
-            'asignado_a' => $data['asignado_a'] ?: null,
+            'asignado_usuario_id' => $asignadoId,
+            'asignado_a' => $asignadoNombre,
             'proximo_seguimiento' => $data['proximo_seguimiento'] ?: null,
             'id' => $id,
         ]);
@@ -176,6 +239,53 @@ class SolicitudService
                 'realizado_por' => $usuario,
             ]);
         }
+    }
+
+    /**
+     * Asigna solicitud a un operador regional.
+     *
+     * @return array<string, mixed>
+     */
+    public function asignarOperador(int $id, ?int $usuarioId, string $realizadoPor): array
+    {
+        $actual = $this->obtenerPorId($id);
+        if (!$actual) {
+            throw new RuntimeException('Solicitud no encontrada.');
+        }
+
+        $asignadoNombre = null;
+        if ($usuarioId) {
+            $uStmt = $this->pdo->prepare('SELECT nombre FROM usuarios WHERE id = :id AND activo = 1');
+            $uStmt->execute(['id' => $usuarioId]);
+            $asignadoNombre = $uStmt->fetchColumn();
+            if (!$asignadoNombre) {
+                throw new InvalidArgumentException('Operador no válido.');
+            }
+        }
+
+        $stmt = $this->pdo->prepare(
+            'UPDATE solicitudes SET asignado_usuario_id = :uid, asignado_a = :nombre WHERE id = :id'
+        );
+        $stmt->execute([
+            'uid' => $usuarioId,
+            'nombre' => $asignadoNombre,
+            'id' => $id,
+        ]);
+
+        $mensaje = $usuarioId
+            ? 'Solicitud asignada a ' . $asignadoNombre . '.'
+            : 'Se removió la asignación de la solicitud.';
+
+        $this->registrarInteraccion($id, [
+            'tipo' => 'nota_interna',
+            'canal' => 'sistema',
+            'asunto' => 'Asignación de operador',
+            'mensaje' => $mensaje,
+            'resultado' => 'neutral',
+            'realizado_por' => $realizadoPor,
+        ]);
+
+        return $this->obtenerPorId($id);
     }
 
     public function registrarInteraccion(int $solicitudId, array $data): int
@@ -287,6 +397,12 @@ class SolicitudService
             'prioridad' => $solicitud['prioridad'],
             'prioridad_label' => $etiquetasPrioridad[$solicitud['prioridad']] ?? $solicitud['prioridad'],
             'proximo_seguimiento' => $solicitud['proximo_seguimiento'],
+            'asignado_usuario_id' => isset($solicitud['asignado_usuario_id'])
+                ? (int) $solicitud['asignado_usuario_id']
+                : null,
+            'asignado_nombre' => $solicitud['asignado_a'] ?? null,
+            'estado_id' => isset($solicitud['estado_id']) ? (int) $solicitud['estado_id'] : null,
+            'estado_nombre' => $solicitud['estado_nombre'] ?? null,
             'created_at' => $solicitud['created_at'],
             'interacciones' => $interacciones,
         ];
@@ -633,7 +749,7 @@ class SolicitudService
         ];
     }
 
-    private function construirRegistroRecepcion(string $codigo, array $data, string $nominaLabel): string
+    private function construirRegistroRecepcion(string $codigo, array $data, string $nominaLabel, ?string $estadoNombre = null): string
     {
         $comentarios = trim((string) ($data['comentariosAdicionales'] ?? ''));
         $lineas = [
@@ -649,6 +765,7 @@ class SolicitudService
             'Teléfono: ' . trim($data['telefono'] ?? ''),
             'Correo: ' . trim($data['correo'] ?? ''),
             'Tamaño de nómina: ' . $nominaLabel,
+            'Estado / región: ' . ($estadoNombre ?: 'No especificado'),
             '',
             '── REQUERIMIENTO ──',
             $comentarios !== '' ? $comentarios : '(Sin comentarios adicionales — solicita cotización de servicios corporativos LOPCYMAT)',

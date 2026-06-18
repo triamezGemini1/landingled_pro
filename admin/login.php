@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if (adminLogin($config, $username, $password)) {
+    if (adminLogin($config, $username, $password, $usuarioService ?? null)) {
         header('Location: index.php');
         exit;
     }

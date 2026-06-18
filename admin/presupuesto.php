@@ -130,7 +130,7 @@ $inventarioJson = json_encode(array_map(static function ($i) use ($baseUrl) {
                         <tr>
                             <th>Ítem / inventario</th>
                             <th>Cantidad</th>
-                            <th>Precio unit.</th>
+                            <th>Precio unit. <span class="text-neutral-400 font-normal normal-case">(editable)</span></th>
                             <th>Monto</th>
                             <th></th>
                         </tr>

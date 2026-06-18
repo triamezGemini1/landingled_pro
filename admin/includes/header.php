@@ -9,6 +9,9 @@ declare(strict_types=1);
 $navActivo = $navActivo ?? 'dashboard';
 $tituloModulo = $tituloModulo ?? 'Dashboard CRM';
 $subtituloModulo = $subtituloModulo ?? 'Gestión';
+$adminRol = $adminRol ?? (function_exists('adminRol') ? adminRol() : 'admin_general');
+$rolesLabel = class_exists('UsuarioService') ? UsuarioService::etiquetasRol() : [];
+$adminRolLabel = $adminRolLabel ?? ($rolesLabel[$adminRol] ?? $adminRol);
 ?>
 <div class="admin-frame">
 <header class="admin-header sticky top-0 z-40">
@@ -24,7 +27,8 @@ $subtituloModulo = $subtituloModulo ?? 'Gestión';
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <span class="hidden sm:inline text-xs text-neutral-500"><?= htmlspecialchars($adminUser) ?></span>
+                <button type="button" id="btn-activar-push" class="hidden text-xs font-bold uppercase tracking-wider border-2 border-black px-3 py-1.5 rounded-lg hover:bg-black hover:text-white transition-colors">Activar alertas</button>
+                <span class="hidden sm:inline text-xs text-neutral-500"><?= htmlspecialchars($adminUser) ?><?php if (!empty($adminRolLabel)): ?> · <?= htmlspecialchars($adminRolLabel) ?><?php endif; ?></span>
                 <a href="logout.php" class="text-xs font-bold uppercase tracking-wider border-2 border-black px-3 py-1.5 rounded-lg hover:bg-black hover:text-white transition-colors">Salir</a>
             </div>
         </div>
@@ -32,6 +36,9 @@ $subtituloModulo = $subtituloModulo ?? 'Gestión';
             <a href="index.php" class="admin-nav-link<?= $navActivo === 'dashboard' ? ' is-active' : '' ?>">Solicitudes</a>
             <a href="inventario.php" class="admin-nav-link<?= $navActivo === 'inventario' ? ' is-active' : '' ?>">Inventario</a>
             <a href="presupuestos.php" class="admin-nav-link<?= $navActivo === 'presupuestos' ? ' is-active' : '' ?>">Presupuestos</a>
+            <?php if (($adminRol ?? 'admin_general') === 'admin_general'): ?>
+            <a href="usuarios.php" class="admin-nav-link<?= $navActivo === 'usuarios' ? ' is-active' : '' ?>">Usuarios</a>
+            <?php endif; ?>
         </nav>
     </div>
 </header>

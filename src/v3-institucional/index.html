@@ -1,30 +1,20 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth landing-model-canvas">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Estación del Dominó | Institucional FVD</title>
     <meta name="description" content="Torneos de dominó de alto rendimiento para empresas. Blindaje legal ante INPSASEL con Dossier de Cumplimiento Recreativo llave en mano.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="../../tailwind.config.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <link rel="stylesheet" href="../../assets/css/landing.css">
+    <script src="../../assets/js/lucide.min.js" defer></script>
 </head>
-<body class="bg-white text-slate-900 antialiased">
-
-    <!-- BANDA SUPERIOR TRICOLOR FVD -->
-    <div class="h-1.5 bg-gradient-to-r from-fvd-blue via-fvd-yellow to-fvd-red"></div>
-    <div class="bg-fvd-blue text-white text-center text-xs py-2 px-4 font-semibold tracking-wider uppercase">
-        Federación Venezolana de Dominó — Infraestructura Oficial
-    </div>
+<body class="landing-page landing-model-frame landing-v3 bg-white text-slate-900 antialiased">
 
     <!-- HEADER -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <header class="landing-header bg-white border-b border-slate-200 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-8 h-18 flex items-center justify-between py-4">
             <a href="#" class="flex items-center gap-3">
-                <img src="../../assets/logo5.png" alt="La Estación del Dominó" class="h-11 w-auto object-contain">
+                <img src="../../assets/logo5.png" alt="La Estación del Dominó" class="landing-logo w-auto object-contain">
             </a>
             <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-widest text-slate-600">
                 <a href="#problema" class="hover:text-fvd-blue transition-colors">El Dilema</a>
@@ -32,7 +22,7 @@
                 <a href="#legal" class="hover:text-fvd-blue transition-colors">Blindaje Legal</a>
                 <a href="#autoridad" class="hover:text-fvd-blue transition-colors">Trayectoria</a>
             </nav>
-            <a href="#contacto" class="hidden md:inline-flex items-center gap-2 bg-fvd-red text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-red-800 transition-colors">
+            <a href="#contacto" class="landing-nav-cta hidden md:inline-flex items-center gap-2 bg-fvd-red text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-red-800 transition-colors">
                 Agendar Evaluación
             </a>
             <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600">
@@ -40,7 +30,7 @@
             </button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200">
-            <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-4 text-sm font-semibold uppercase tracking-widest text-slate-600">
+            <nav class="landing-mobile-nav max-w-7xl mx-auto px-6 py-5 flex flex-col gap-4 text-sm font-semibold uppercase tracking-widest text-slate-600">
                 <a href="#problema" class="mobile-nav-link hover:text-fvd-blue transition-colors">El Dilema</a>
                 <a href="#solucion" class="mobile-nav-link hover:text-fvd-blue transition-colors">La Solución</a>
                 <a href="#legal" class="mobile-nav-link hover:text-fvd-blue transition-colors">Blindaje Legal</a>
@@ -92,18 +82,18 @@
     <!-- TRAYECTORIA FVD -->
     <section id="autoridad" class="py-20 bg-slate-50 border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-slate-900 mb-14">Nuestra Trayectoria FVD</h2>
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-14">Nuestra Trayectoria</h2>
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <!-- Foto trayectoria -->
                 <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3] max-h-72 sm:max-h-80">
-                    <img src="../../assets/trayectoria_fvd.jpg" alt="Trayectoria de la Federación Venezolana de Dominó" class="w-full h-full object-cover object-center">
+                    <img src="../../assets/trayectoria_fvd.jpg" alt="Trayectoria institucional" class="w-full h-full object-cover object-center">
                 </div>
                 <!-- Texto trayectoria -->
                 <div class="space-y-6">
                     <div class="flex items-baseline gap-4">
                         <span class="text-7xl font-black text-fvd-red leading-none">16</span>
                         <div>
-                            <p class="font-bold text-slate-900 text-lg">Años</p>
+                            <p class="font-bold text-slate-900 text-lg leading-snug">años siendo soporte tecnológico de la</p>
                             <p class="text-sm text-fvd-blue font-semibold">Federación Venezolana de Dominó</p>
                         </div>
                     </div>
@@ -154,26 +144,26 @@
     <!-- SOLUCIÓN: triple capa -->
     <section id="solucion" class="py-20 bg-fvd-blue text-white">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-fvd-yellow">Infraestructura Profesional</span>
+            <div class="landing-v3-cintillo max-w-7xl mx-auto text-center space-y-4 mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-fvd-yellow bg-fvd-blue px-4 py-2 rounded-lg">Infraestructura Profesional</span>
                 <h2 class="text-3xl font-bold">Transformamos tus Propios Espacios Corporativos</h2>
-                <p class="text-blue-200">Tú solo convocas a tu equipo; nosotros nos ocupamos del 100% del resto.</p>
+                <p class="text-blue-200 landing-v3-text-panel landing-no-highlight mx-auto max-w-3xl">Tú solo convocas a tu equipo; nosotros nos ocupamos del 100% del resto.</p>
             </div>
             <div class="grid sm:grid-cols-3 gap-6">
                 <div class="bg-white/10 border border-white/20 p-7 rounded-2xl space-y-4">
                     <i data-lucide="armchair" class="w-8 h-8 text-fvd-yellow"></i>
                     <h4 class="font-bold">Capa Mobiliario</h4>
-                    <p class="text-xs text-blue-200 leading-relaxed">Mesas técnicas acústicas especializadas diseñadas para la fluidez del juego y reducción de ruido.</p>
+                    <p class="text-xs leading-relaxed landing-v3-text-panel landing-no-highlight">Mesas técnicas acústicas especializadas diseñadas para la fluidez del juego y reducción de ruido.</p>
                 </div>
                 <div class="bg-white/10 border border-white/20 p-7 rounded-2xl space-y-4">
                     <i data-lucide="gavel" class="w-8 h-8 text-fvd-yellow"></i>
                     <h4 class="font-bold">Capa Arbitraje</h4>
-                    <p class="text-xs text-blue-200 leading-relaxed">Jueces profesionales autorizados con reglamento oficial y cronometraje.</p>
+                    <p class="text-xs leading-relaxed landing-v3-text-panel landing-no-highlight">Jueces profesionales autorizados con reglamento oficial y cronometraje.</p>
                 </div>
                 <div class="bg-white/10 border border-white/20 p-7 rounded-2xl space-y-4">
                     <i data-lucide="monitor" class="w-8 h-8 text-fvd-yellow"></i>
                     <h4 class="font-bold">Capa Digital</h4>
-                    <p class="text-xs text-blue-200 leading-relaxed">Pantallas de gestión inalámbrica y clasificaciones en vivo con software especializado FVD.</p>
+                    <p class="text-xs leading-relaxed landing-v3-text-panel landing-no-highlight">Pantallas de gestión inalámbrica y clasificaciones en vivo con software especializado FVD.</p>
                 </div>
             </div>
         </div>
@@ -190,19 +180,19 @@
                     <span class="bg-fvd-red text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider ml-2">El Entregable Crítico</span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tu Escudo Técnico ante las Auditorías de la LOPCYMAT</h2>
-                <p class="text-slate-300 text-lg leading-relaxed max-w-3xl">
-                    Al concluir el evento, tu gerencia recibe el <strong class="text-white">Dossier de Cumplimiento Recreativo</strong>, un documento técnico-legal llave en mano auditable ante cualquier fiscalización del <strong>INPSASEL</strong>.
+                <p class="landing-v3-text-panel landing-v3-dossier-copy landing-no-highlight text-lg leading-relaxed max-w-3xl font-bold">
+                    Al concluir el evento, tu gerencia recibe el <strong>Dossier de Cumplimiento Recreativo</strong>, un documento técnico-legal llave en mano auditable ante cualquier fiscalización del <strong>INPSASEL</strong>.
                 </p>
                 <div class="grid sm:grid-cols-3 gap-4">
-                    <div class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm">
+                    <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm hover:bg-white/10 transition-colors">
                         <i data-lucide="check-circle-2" class="text-fvd-yellow w-4 h-4 shrink-0"></i> Resultados Web FVD
-                    </div>
-                    <div class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm">
+                    </a>
+                    <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm hover:bg-white/10 transition-colors">
                         <i data-lucide="check-circle-2" class="text-fvd-yellow w-4 h-4 shrink-0"></i> Estadísticas de Participación
-                    </div>
-                    <div class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm">
+                    </a>
+                    <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-white/5 p-4 rounded-xl text-sm hover:bg-white/10 transition-colors">
                         <i data-lucide="check-circle-2" class="text-fvd-yellow w-4 h-4 shrink-0"></i> Evidencia Fotográfica Oficial
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -213,9 +203,9 @@
         <div class="max-w-2xl mx-auto px-6">
             <div class="text-center space-y-3 mb-12">
                 <h2 class="text-3xl font-bold text-slate-900">Agenda tu Diagnóstico Logístico</h2>
-                <p class="text-slate-500">Diseñamos la escala de integración exacta a la medida de tu nómina.</p>
+                <p class="landing-contact-intro">Déjenos los datos básicos de su institución y diseñaremos la escala de integración exacta a la medida de su nómina. Si tiene algún requerimiento específico, por favor indíquelo para considerarlo y dar respuesta apropiada.</p>
             </div>
-            <form id="cotizar-form" class="bg-white border border-slate-200 rounded-3xl p-8 space-y-5 shadow-sm" novalidate>
+            <form id="cotizar-form" class="landing-form bg-white border border-slate-200 rounded-3xl p-8 space-y-5 shadow-sm" novalidate>
                 <div id="form-errors" class="hidden bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl text-sm"></div>
                 <div id="form-success" class="hidden bg-fvd-blue text-white p-6 rounded-xl text-sm text-center space-y-2"></div>
                 <div class="grid sm:grid-cols-2 gap-5">

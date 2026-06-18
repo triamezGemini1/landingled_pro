@@ -14,12 +14,14 @@
     const solicitudPanel = document.getElementById('solicitud-panel');
     const formRespuesta = document.getElementById('form-respuesta');
     const panelEstado = document.getElementById('panel-estado');
+    const panelAsignado = document.getElementById('panel-asignado');
 
     let calendar = null;
     let estadosMap = {};
     let resumenDias = {};
     let solicitudesCache = [];
     let solicitudActivaId = null;
+    let operadoresCache = [];
 
     function showToast(message, type) {
         if (!toastEl) return;
@@ -93,10 +95,20 @@
             start: start,
             end: end,
         }), { credentials: 'same-origin' })
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-                if (!data.ok) throw new Error(data.error || 'Error');
-                resumenDias = data.resumen || {};
+            .then(function (r) {
+                return r.text().then(function (text) {
+                    try {
+                        return { ok: r.ok, data: text ? JSON.parse(text) : null };
+                    } catch (e) {
+                        throw new Error('Respuesta inválida del servidor (HTTP ' + r.status + ').');
+                    }
+                });
+            })
+            .then(function (result) {
+                if (!result.ok || !result.data || !result.data.ok) {
+                    throw new Error((result.data && result.data.error) ? result.data.error : 'Error');
+                }
+                resumenDias = result.data.resumen || {};
                 pintarCeldasCalendario();
             })
             .catch(function () {
@@ -220,6 +232,62 @@
         container.scrollTop = container.scrollHeight;
     }
 
+    function tituloEstado(nombre) {
+        if (!nombre) return '';
+        return nombre.charAt(0) + nombre.slice(1).toLowerCase();
+    }
+
+    function llenarSelectOperadores(selectEl, asignadoId) {
+        if (!selectEl) return;
+        if (!config.esGeneral) {
+            selectEl.classList.add('hidden');
+            return;
+        }
+        selectEl.classList.remove('hidden');
+        let html = '<option value="">Sin asignar</option>';
+        operadoresCache.forEach(function (op) {
+            if (op.rol === 'admin_regional' || op.rol === 'admin_general') {
+                const sel = asignadoId && parseInt(asignadoId, 10) === op.id ? ' selected' : '';
+                const region = op.estado_nombre ? ' (' + tituloEstado(op.estado_nombre) + ')' : '';
+                html += '<option value="' + op.id + '"' + sel + '>' + escapeHtml(op.nombre + region) + '</option>';
+            }
+        });
+        selectEl.innerHTML = html;
+        selectEl.dataset.asignado = asignadoId ? String(asignadoId) : '';
+    }
+
+    function cargarOperadores() {
+        return fetch(apiBase + '/operadores.php', { credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (data.ok) operadoresCache = data.operadores || [];
+            })
+            .catch(function () { operadoresCache = []; });
+    }
+
+    function asignarOperador(id, usuarioId, selectEl) {
+        selectEl.classList.add('is-loading');
+        fetch(apiBase + '/asignar-solicitud.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id, usuario_id: usuarioId || null }),
+        })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (!data.ok) throw new Error(data.error || 'Error');
+                selectEl.dataset.asignado = usuarioId ? String(usuarioId) : '';
+                showToast(data.message || 'Asignación actualizada.');
+                if (data.solicitud) renderPanelDetalle(data.solicitud);
+                cargarSolicitudes();
+            })
+            .catch(function (err) {
+                showToast(err.message || 'No se pudo asignar.', 'error');
+                selectEl.value = selectEl.dataset.asignado || '';
+            })
+            .finally(function () { selectEl.classList.remove('is-loading'); });
+    }
+
     function llenarSelectEstado(selectEl, estadoActual) {
         if (!selectEl) return;
         selectEl.innerHTML = Object.keys(estadosMap).map(function (key) {
@@ -241,12 +309,15 @@
         prioridadEl.textContent = s.prioridad_label;
 
         llenarSelectEstado(panelEstado, s.estado);
+        llenarSelectOperadores(panelAsignado, s.asignado_usuario_id);
 
         document.getElementById('panel-datos').innerHTML =
             '<div><dt>Contacto</dt><dd>' + escapeHtml(s.nombre_contacto) + '</dd></div>' +
             '<div><dt>Correo</dt><dd><a href="mailto:' + escapeHtml(s.correo) + '" class="text-brand-red hover:underline">' + escapeHtml(s.correo) + '</a></dd></div>' +
             '<div><dt>Teléfono</dt><dd>' + escapeHtml(s.telefono) + '</dd></div>' +
             '<div><dt>Nómina</dt><dd>' + escapeHtml(s.tamano_nomina_label) + '</dd></div>' +
+            '<div><dt>Estado / región</dt><dd>' + escapeHtml(s.estado_nombre ? tituloEstado(s.estado_nombre) : '—') + '</dd></div>' +
+            '<div><dt>Operador</dt><dd>' + escapeHtml(s.asignado_nombre || 'Sin asignar') + '</dd></div>' +
             '<div><dt>Recibida</dt><dd>' + formatFecha(s.created_at) + '</dd></div>' +
             '<div><dt>Próximo seguimiento</dt><dd>' + formatFecha(s.proximo_seguimiento) + '</dd></div>';
 
@@ -402,9 +473,20 @@
         dayReportContent.innerHTML = '<div class="skeleton h-40 w-full"></div>';
 
         fetch(apiBase + '/reporte-dia.php' + buildQuery({ fecha: fecha, prioridad: prioridadActual() }), { credentials: 'same-origin' })
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-                if (!data.ok) throw new Error(data.error || 'Error');
+            .then(function (r) {
+                return r.text().then(function (text) {
+                    try {
+                        return { ok: r.ok, data: text ? JSON.parse(text) : null };
+                    } catch (e) {
+                        throw new Error('Respuesta inválida del servidor (HTTP ' + r.status + ').');
+                    }
+                });
+            })
+            .then(function (result) {
+                var data = result.data;
+                if (!result.ok || !data || !data.ok) {
+                    throw new Error((data && data.error) ? data.error : 'Error al cargar el reporte');
+                }
                 const r = data.reporte;
                 if (dayReportSubtitle) {
                     dayReportSubtitle.textContent = r.fecha_label + ' — ' +
@@ -468,6 +550,17 @@
         });
     }
 
+    if (panelAsignado) {
+        panelAsignado.addEventListener('change', function () {
+            const id = solicitudActivaId;
+            const uid = panelAsignado.value;
+            const prev = panelAsignado.dataset.asignado || '';
+            if (id && uid !== prev) {
+                asignarOperador(id, uid ? parseInt(uid, 10) : null, panelAsignado);
+            }
+        });
+    }
+
     if (formRespuesta) formRespuesta.addEventListener('submit', enviarRespuesta);
 
     if (dayModalClose) dayModalClose.addEventListener('click', closeDayModal);
@@ -482,5 +575,5 @@
     });
 
     initCalendar();
-    cargarSolicitudes();
+    cargarOperadores().then(cargarSolicitudes);
 })();

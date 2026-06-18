@@ -24,8 +24,15 @@ Plataforma web corporativa para **La Estación del Dominó**: landings de captac
 ```bash
 cd c:\wamp64\www\dominoled_pro
 composer install
+
+# Opción A — .env (recomendado)
+copy .env.example .env
+# Editar .env con DB y SMTP
+
+# Opción B — config PHP (alternativa)
 copy config\config.local.php.example config\config.local.php
-# Importar database/schema.sql en MySQL
+
+# Importar database/schema.sql y database/migrations/000_estados_venezuela.sql
 ```
 
 Abrir: `http://localhost/dominoled_pro/`

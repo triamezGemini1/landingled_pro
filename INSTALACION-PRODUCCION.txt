@@ -8,14 +8,56 @@
    - Descomprime este ZIP dentro de: html_public/dominoled_pro/
    - Debe quedar index.html en la raiz de dominoled_pro (no dentro de otra carpeta).
 
-2. BASE DE DATOS (cPanel > phpMyAdmin)
-   - Crear base de datos MySQL y usuario con permisos.
-   - Importar: database/schema.sql
+1b. PERMISOS Y VENDOR COMPLETO (OBLIGATORIO tras descomprimir el ZIP)
+   Si api/diagnostico.php muestra vendor_symfony_file: false, vendor/ quedo
+   INCOMPLETO al subir o descomprimir (muy comun con FTP/cPanel).
 
-3. CONFIGURACION
-   - Copiar: config/config.production.php.example
-   - Renombrar a: config/config.local.php
-   - Editar credenciales MySQL, SMTP y base_url.
+   Solucion A — SSH (recomendado):
+     cd public_html/dominoled_pro
+     composer install --no-dev
+     sh scripts/fix-permissions.sh
+     php scripts/verify-vendor.php
+
+   Solucion B — sin Composer (solo cPanel / FTP):
+     1) Descargue deploy/dominoled_pro-vendor-solo.zip (o extraiga vendor/ del ZIP completo).
+     2) cPanel > Administrador de archivos > public_html/dominoled_pro/
+     3) BORRE la carpeta vendor/ actual (esta incompleta).
+     4) Suba dominoled_pro-vendor-solo.zip a dominoled_pro/
+     5) Clic derecho > Extract / Extraer aqui.
+     6) Debe existir: dominoled_pro/vendor/autoload.php
+        y dominoled_pro/vendor/symfony/deprecation-contracts/function.php
+     7) Permisos: carpeta vendor = 755 (recursivo en subcarpetas).
+        Archivos dentro de vendor = 644 (recursivo).
+     8) uploads/ y uploads/inventario/ = 775
+
+   Solo permisos (si el archivo existe pero no se lee):
+     sh scripts/fix-permissions.sh
+
+   Verificar:
+     GET .../dominoled_pro/api/diagnostico.php
+     Debe mostrar vendor_symfony_file: true, vendor_complete: true, db_ok: true
+
+2. BASE DE DATOS (cPanel > phpMyAdmin)
+   - Base de datos en produccion: laestaci2_dominoled_crm
+   - Crear usuario MySQL y asignarlo a esa base con todos los privilegios.
+   - Importar: database/schema.sql (o tablas existentes si ya esta creada)
+   - Importar OBLIGATORIO para el formulario:
+     database/migrations/000_estados_venezuela.sql
+     (seleccione la base laestaci2_dominoled_crm antes de importar)
+
+3. CONFIGURACION (elija UNA opcion o use ambas)
+
+   OPCION A — archivo .env (recomendado en produccion):
+   - Copiar .env.production.example a la raiz del proyecto como .env
+   - Editar DB_NAME=laestaci2_dominoled_crm, usuario/clave MySQL, SMTP, etc.
+   - Si la clave MySQL tiene $, use comillas simples: DB_PASS='su_clave'
+   - Verificar: php scripts/verify-env.php
+
+   OPCION B — archivo PHP (como hasta ahora):
+   - Copiar config/config.production.php.example
+   - Renombrar a config/config.local.php
+
+   Si existen ambos, .env tiene PRIORIDAD sobre config.local.php.
 
    URLs posibles (usa la que funcione en tu hosting):
    - https://laestaciondeldomino.com/dominoled_pro
@@ -30,16 +72,37 @@
    - Landing principal:       .../dominoled_pro/index.html
    - Panel CRM (admin):       .../dominoled_pro/admin/
    - API formulario:          POST .../dominoled_pro/api/submit-solicitud.php
+   - API estados (formulario): GET .../dominoled_pro/api/estados.php
 
 5b. ACTUALIZACION (si ya tenias la BD creada)
-   - Ejecutar en phpMyAdmin, en orden:
+   Ejecutar en phpMyAdmin, en orden (base: laestaci2_dominoled_crm):
+     database/migrations/000_estados_venezuela.sql
      database/migrations/002_inventario_presupuestos.sql
      database/migrations/003_inventario_imagenes.sql
-   - Crear carpeta escribible: uploads/inventario/ (permisos 755 o 775)
+     database/migrations/004_usuarios_notificaciones.sql
+     database/migrations/005_geografia_asignacion.sql
+
+   O desde SSH en el servidor:
+     php scripts/run-migrations.php
+
+   Crear carpeta escribible: uploads/inventario/ (permisos 755 o 775)
+
+5c. USUARIOS OPERADORES
+   - Primer acceso: credenciales en config.local.php (admin) o usuario creado en BD.
+   - Admin general: Admin > Usuarios > crear administradores regionales.
+   - Cada operador regional debe tener un ESTADO asignado (tabla estados).
+   - Asignacion automatica: el formulario web envia estado_id y el sistema
+     asigna la solicitud al operador de esa region.
+
+5d. CRON — recordatorios de solicitudes pendientes
+   Programar cada hora (cPanel > Cron Jobs):
+     curl -s "https://TU_DOMINIO/dominoled_pro/cron/revisar-pendientes.php?secret=TU_SECRETO_CRON"
+
+   El secreto se define en config.local.php > cron.secret
 
 6. SEGURIDAD
-   - NO subir config.local.php a Git.
-   - El archivo .htaccess bloquea acceso a config/, lib/, database/ y vendor/.
+   - NO subir .env ni config.local.php a Git.
+   - .htaccess bloquea acceso web a .env, config/, lib/, database/ y vendor/.
 
 7. DOCUMENTACION
    - Usuarios (gerencia, marketing): docs/guia-usuario.md

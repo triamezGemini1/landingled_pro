@@ -86,6 +86,7 @@
     }
 
     function bindRow(row) {
+        var precioManual = false;
         row.querySelector('.linea-inventario').addEventListener('change', function () {
             const opt = this.options[this.selectedIndex];
             if (!opt.value) {
@@ -94,7 +95,9 @@
                 return;
             }
             row.querySelector('.linea-descripcion').value = opt.getAttribute('data-desc') || '';
-            row.querySelector('.linea-precio').value = opt.getAttribute('data-precio') || '0';
+            if (!precioManual) {
+                row.querySelector('.linea-precio').value = opt.getAttribute('data-precio') || '0';
+            }
             row.querySelector('.linea-costo').value = opt.getAttribute('data-costo') || '0';
             row.querySelector('.linea-car').value = opt.getAttribute('data-car') || '';
             const img = opt.getAttribute('data-img');
@@ -109,7 +112,11 @@
             calcMonto(row);
         });
         row.querySelector('.linea-cantidad').addEventListener('input', function () { calcMonto(row); });
-        row.querySelector('.linea-precio').addEventListener('input', function () { calcMonto(row); });
+        row.querySelector('.linea-precio').addEventListener('input', function () {
+            precioManual = true;
+            row.dataset.precioManual = '1';
+            calcMonto(row);
+        });
         row.querySelector('.linea-remove').addEventListener('click', function () {
             row.remove();
             updateTotal();

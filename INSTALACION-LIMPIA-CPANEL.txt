@@ -1,0 +1,121 @@
+================================================================================
+  INSTALACION LIMPIA — cPanel (carpeta nueva dominoled_pro)
+  La Estacion del Domino — laestaciondeldomino.com
+================================================================================
+
+Use este guia si va a RENOMBRAR la carpeta vieja y subir TODO de nuevo.
+El nombre del proyecto sigue siendo dominoled_pro (no cambia).
+
+ARCHIVOS EN SU PC (carpeta deploy/):
+  1) dominoled_pro-produccion-completo.zip   (~5 MB) — OBLIGATORIO
+  2) dominoled_pro-vendor-partes.zip         (~0,8 MB) — solo si vendor incompleto
+
+================================================================================
+PASO 1 — RESPALDAR LO VIEJO (cPanel > Administrador de archivos)
+================================================================================
+
+  public_html/
+    dominoled_pro/          --> renombrar a:  dominoled_pro_respaldo
+                               (o domino_pro, como prefiera)
+
+  Copie de la carpeta vieja (para no perderlos):
+    - .env  (si lo tenia)
+    - config/config.local.php
+    - uploads/  (imagenes de inventario, si las hay)
+
+================================================================================
+PASO 2 — CARPETA NUEVA VACIA
+================================================================================
+
+  Cree carpeta nueva:  public_html/dominoled_pro/
+
+================================================================================
+PASO 3 — SUBIR Y EXTRAER EL ZIP COMPLETO
+================================================================================
+
+  1. Suba dominoled_pro-produccion-completo.zip DENTRO de dominoled_pro/
+  2. Clic derecho > Extract / Extraer
+  3. Debe quedar:
+       dominoled_pro/index.html
+       dominoled_pro/vendor/autoload.php
+       dominoled_pro/admin/login.php
+       dominoled_pro/api/diagnostico.php
+
+  IMPORTANTE: extraiga en dominoled_pro/, NO dentro de dominoled_pro/vendor/
+
+  Borre el .zip del servidor despues de extraer (opcional).
+
+================================================================================
+PASO 4 — PERMISOS (cPanel)
+================================================================================
+
+  Carpeta dominoled_pro/vendor  (recursivo):
+    - Carpetas: 755
+    - Archivos: 644
+
+  Carpetas escribibles:
+    uploads/              -> 775
+    uploads/inventario/   -> 775
+
+================================================================================
+PASO 5 — CONFIGURACION (.env recomendado)
+================================================================================
+
+  En dominoled_pro/ copie .env.production.example como .env
+
+  Edite .env con datos de cPanel > MySQL:
+    DB_HOST=localhost
+    DB_NAME=laestaci2_dominoled_crm
+    DB_USER=laestaci2_SU_USUARIO
+    DB_PASS=SU_CLAVE
+    APP_BASE_URL=https://laestaciondeldomino.com/dominoled_pro
+
+  Si la clave tiene $ use comillas simples:  DB_PASS='npi$2026'
+
+  Alternativa: config/config.production.php.example -> config/config.local.php
+  Si existen .env y config.local.php, .env tiene prioridad.
+
+================================================================================
+PASO 6 — BASE DE DATOS (si la BD ya existe con datos, omita importar schema)
+================================================================================
+
+  phpMyAdmin > base laestaci2_dominoled_crm
+
+  Instalacion nueva: importar database/schema.sql
+  Siempre necesario para el formulario:
+    database/migrations/000_estados_venezuela.sql
+
+  Si actualiza desde version anterior, migraciones 002 a 005 en orden.
+
+================================================================================
+PASO 7 — VERIFICAR (navegador)
+================================================================================
+
+  1) .../dominoled_pro/api/vendor-faltantes.php
+     -> "ok": true, "missing": []
+
+  2) .../dominoled_pro/api/diagnostico.php
+     -> "vendor_complete": true, "db_ok": true, "estados_count": 24
+
+  3) .../dominoled_pro/index.html
+  4) .../dominoled_pro/admin/login.php
+
+================================================================================
+SI vendor/ SIGUE INCOMPLETO (cPanel trunca ZIP grande)
+================================================================================
+
+  1. Suba dominoled_pro-vendor-partes.zip a dominoled_pro/
+  2. Extraiga (obtiene carpeta vendor-partes/ con 14 zips)
+  3. Suba cada 01-autoload.zip ... 14-web-token.zip a dominoled_pro/
+  4. Extraiga CADA uno en dominoled_pro/ (no en vendor/)
+  5. Revise api/vendor-faltantes.php
+
+================================================================================
+NO SUBIR DESDE SU PC
+================================================================================
+
+  - config/config.local.php  (desarrollo WAMP)
+  - .git/
+  - node_modules/
+
+================================================================================

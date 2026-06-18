@@ -1,8 +1,18 @@
 # Dependencias PHP
 /vendor/
 
+# Dependencias Node (build local de landings; el ZIP incluye assets compilados)
+/node_modules/
+
 # Credenciales locales (nunca subir)
 /config/config.local.php
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.production.example
+!.env.production.minimal.example
+.env.testonly
 
 # Sistema operativo / IDE
 .DS_Store
@@ -19,6 +29,7 @@ desktop.ini
 
 # Paquetes de despliegue generados
 /deploy/*.zip
+/deploy/vendor-partes/
 
 # Imágenes subidas en inventario (solo estructura en git)
 /uploads/inventario/*

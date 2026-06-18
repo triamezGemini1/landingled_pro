@@ -20,6 +20,9 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../lib/Database.php';
 require_once __DIR__ . '/../lib/Mailer.php';
 require_once __DIR__ . '/../lib/SolicitudService.php';
+require_once __DIR__ . '/../lib/UsuarioService.php';
+require_once __DIR__ . '/../lib/EstadoService.php';
+require_once __DIR__ . '/../lib/NotificationService.php';
 
 $config = require __DIR__ . '/../config/config.php';
 
@@ -67,6 +70,11 @@ function validarPayload(array $p): array
         }
     }
 
+    $estadoId = (int) ($p['estadoId'] ?? $p['estado_id'] ?? 0);
+    if ($estadoId <= 0) {
+        $errors[] = 'Selecciona el estado o región donde opera la empresa.';
+    }
+
     return $errors;
 }
 
@@ -79,12 +87,21 @@ if ($errors) {
 
 try {
     $pdo = Database::connection($config['db']);
-    $service = new SolicitudService($pdo, $config['app']);
+    $usuarioService = new UsuarioService($pdo);
+    $usuarioService->asegurarAdminDesdeConfig($config['admin'] ?? []);
+    $estadoService = new EstadoService($pdo);
+    $service = new SolicitudService($pdo, $config['app'], $usuarioService);
+
+    if (!empty($payload['estadoId']) && !$estadoService->existe((int) $payload['estadoId'])) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'errors' => ['Estado o región no válido.']]);
+        exit;
+    }
 
     $ip = $_SERVER['REMOTE_ADDR'] ?? null;
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? null;
 
-    $solicitud = $service->crearDesdeFormulario($payload, $ip, $userAgent);
+    $solicitud = $service->crearDesdeFormulario($payload, $ip, $userAgent, $estadoService);
 
     $baseUrl = rtrim($config['app']['base_url'], '/');
     $mailData = $solicitud;
@@ -92,6 +109,13 @@ try {
 
     $mailer = new Mailer($config['mail']);
     $mailResult = $mailer->sendSolicitudNotification($mailData);
+
+    try {
+        $notificationService = new NotificationService($pdo, $config, $usuarioService);
+        $notificationService->notificarNuevaSolicitud($solicitud);
+    } catch (Throwable $notifyErr) {
+        error_log('dominoled_crm notify error: ' . $notifyErr->getMessage());
+    }
 
     $service->marcarEmailEnviado(
         (int) $solicitud['id'],
@@ -109,6 +133,9 @@ try {
         'message' => 'Solicitud registrada correctamente.',
         'email_sent' => $mailResult['success'],
     ]);
+} catch (InvalidArgumentException $e) {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'errors' => [$e->getMessage()]]);
 } catch (Throwable $e) {
     error_log('dominoled_crm submit error: ' . $e->getMessage());
     http_response_code(500);

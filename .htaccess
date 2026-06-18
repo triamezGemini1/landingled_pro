@@ -2,6 +2,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(config|lib|database|vendor)(/|$) - [F,L]
+    RewriteRule ^\.env - [F,L]
 </IfModule>
 
 # Forzar HTTPS en producción (excepto desarrollo local)
@@ -16,7 +17,7 @@
 DirectoryIndex index.html index.php
 
 # Proteger archivos de configuración si quedan expuestos
-<FilesMatch "^(config\.local\.php|composer\.(json|lock))$">
+<FilesMatch "^(config\.local\.php|composer\.(json|lock)|\.env(\..*)?)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

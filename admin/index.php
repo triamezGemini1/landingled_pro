@@ -124,6 +124,9 @@ $adminUser = adminUsuario();
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="panel-prioridad" class="prioridad-badge"></span>
+                    <select id="panel-asignado" class="estado-select border-2 border-white rounded-lg px-3 py-1.5 text-sm font-bold bg-black text-white focus:outline-none focus:ring-2 focus:ring-brand-red hidden" title="Operador asignado">
+                        <option value="">Sin asignar</option>
+                    </select>
                     <select id="panel-estado" class="estado-select border-2 border-white rounded-lg px-3 py-1.5 text-sm font-bold bg-black text-white focus:outline-none focus:ring-2 focus:ring-brand-red"></select>
                 </div>
             </div>
@@ -214,7 +217,11 @@ $adminUser = adminUsuario();
     <div id="toast" class="toast toast-success" role="status" aria-live="polite"></div>
 
     <script>
-        window.DASHBOARD_CONFIG = { apiBase: 'api', adminUser: <?= json_encode($adminUser) ?> };
+        window.DASHBOARD_CONFIG = {
+            apiBase: 'api',
+            adminUser: <?= json_encode($adminUser) ?>,
+            esGeneral: <?= adminEsGeneral() ? 'true' : 'false' ?>
+        };
     </script>
     <script src="assets/dashboard.js"></script>
 </body>

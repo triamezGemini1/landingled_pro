@@ -1,30 +1,26 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth landing-model-canvas">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Estación del Dominó | Soluciones Corporativas LOPCYMAT</title>
     <meta name="description" content="Torneos de dominó de alto rendimiento para empresas. Blindaje legal ante INPSASEL con Dossier de Cumplimiento Recreativo llave en mano.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="../../tailwind.config.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <link rel="stylesheet" href="../../assets/css/landing.css">
+    <script src="../../assets/js/lucide.min.js" defer></script>
 </head>
-<body class="bg-white text-slate-900 antialiased">
+<body class="landing-page landing-model-frame bg-white text-slate-900 antialiased">
 
     <!-- HEADER -->
-    <header class="bg-white border-b border-slate-100 sticky top-0 z-50">
+    <header class="landing-header bg-white border-b border-slate-100 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-6 lg:px-8 h-18 flex items-center justify-between py-5">
-            <a href="#"><img src="../../assets/logo5.png" alt="La Estación del Dominó" class="h-11 w-auto object-contain"></a>
+            <a href="#"><img src="../../assets/logo5.png" alt="La Estación del Dominó" class="landing-logo w-auto object-contain"></a>
             <nav class="hidden md:flex items-center gap-10 text-xs font-semibold uppercase tracking-widest text-slate-500">
                 <a href="#problema" class="hover:text-brand-red transition-colors">El Dilema</a>
                 <a href="#solucion" class="hover:text-brand-red transition-colors">La Solución</a>
                 <a href="#legal" class="hover:text-brand-red transition-colors">Blindaje Legal</a>
                 <a href="#autoridad" class="hover:text-brand-red transition-colors">Trayectoria</a>
             </nav>
-            <a href="#contacto" class="hidden md:inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-brand-black transition-colors">
+            <a href="#contacto" class="landing-nav-cta hidden md:inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-brand-black transition-colors">
                 <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i> Agendar Evaluación
             </a>
             <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-500 hover:text-slate-900">
@@ -32,7 +28,7 @@
             </button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100">
-            <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-4 text-sm font-semibold uppercase tracking-widest text-slate-500">
+            <nav class="landing-mobile-nav max-w-6xl mx-auto px-6 py-5 flex flex-col gap-4 text-sm font-semibold uppercase tracking-widest text-slate-500">
                 <a href="#problema" class="mobile-nav-link hover:text-brand-red transition-colors">El Dilema</a>
                 <a href="#solucion" class="mobile-nav-link hover:text-brand-red transition-colors">La Solución</a>
                 <a href="#legal" class="mobile-nav-link hover:text-brand-red transition-colors">Blindaje Legal</a>
@@ -156,18 +152,18 @@
                 <p class="text-slate-500 font-light leading-relaxed">Al concluir el evento, tu gerencia recibe el <strong class="text-slate-700 font-semibold">Dossier de Cumplimiento Recreativo</strong>, un documento técnico-legal que recopila la métrica exacta exigida por la ley ante cualquier fiscalización del INPSASEL.</p>
             </div>
             <div class="grid sm:grid-cols-3 gap-4 mt-12 max-w-3xl mx-auto">
-                <div class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl">
+                <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl hover:border-brand-red/40 transition-colors">
                     <i data-lucide="check" class="w-4 h-4 text-brand-red shrink-0"></i>
                     <span class="text-sm text-slate-600 font-light">Resultados Web FVD</span>
-                </div>
-                <div class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl">
+                </a>
+                <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl hover:border-brand-red/40 transition-colors">
                     <i data-lucide="check" class="w-4 h-4 text-brand-red shrink-0"></i>
                     <span class="text-sm text-slate-600 font-light">Estadísticas de Participación</span>
-                </div>
-                <div class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl">
+                </a>
+                <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-5 border border-slate-100 rounded-xl hover:border-brand-red/40 transition-colors">
                     <i data-lucide="check" class="w-4 h-4 text-brand-red shrink-0"></i>
                     <span class="text-sm text-slate-600 font-light">Evidencia Fotográfica Oficial</span>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -202,9 +198,9 @@
         <div class="max-w-2xl mx-auto px-6">
             <div class="text-center space-y-3 mb-14">
                 <h2 class="text-3xl font-bold tracking-tight text-slate-900">Agenda tu Diagnóstico Logístico</h2>
-                <p class="text-slate-500 font-light">5 minutos es todo lo que necesitas para comenzar.</p>
+                <p class="landing-contact-intro">Déjenos los datos básicos de su institución y diseñaremos la escala de integración exacta a la medida de su nómina. Si tiene algún requerimiento específico, por favor indíquelo para considerarlo y dar respuesta apropiada.</p>
             </div>
-            <form id="cotizar-form" class="space-y-5" novalidate>
+            <form id="cotizar-form" class="landing-form space-y-5" novalidate>
                 <div id="form-errors" class="hidden bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl text-sm"></div>
                 <div id="form-success" class="hidden bg-slate-900 text-white p-6 rounded-xl text-sm text-center space-y-2"></div>
                 <div class="grid sm:grid-cols-2 gap-5">

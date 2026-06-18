@@ -1,0 +1,338 @@
+/**
+ * Estilos compartidos — landings v1–v4 e index.
+ * --landing-readable-scale: menú, logo, formulario.
+ * --landing-explanatory-scale: bloques explicativos en secciones (−40%).
+ * Títulos (h1–h6) sin cambio.
+ */
+:root {
+  --landing-readable-scale: 1.48;
+  --landing-explanatory-scale: 0.6;
+  --landing-form-width-scale: 1.3;
+  --landing-viewport-width: 80vw;
+  --landing-frame-gutter: #2e82f8;
+}
+
+/* Marco 80 % — solo modelos v1–v4 (canvas exterior + cuerpo centrado) */
+html.landing-model-canvas,
+html.landing-model-canvas--dark {
+  min-height: 100%;
+  background-color: var(--landing-frame-gutter);
+}
+
+body.landing-model-frame {
+  width: var(--landing-viewport-width);
+  max-width: var(--landing-viewport-width);
+  margin-inline: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  border-left: 3px solid var(--landing-frame-gutter);
+  border-right: 3px solid var(--landing-frame-gutter);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 20px 45px -15px rgba(15, 23, 42, 0.18);
+}
+
+body.landing-model-frame.bg-slate-950 {
+  box-shadow:
+    0 0 0 1px rgba(51, 65, 85, 0.45),
+    0 24px 50px -12px rgba(0, 0, 0, 0.55);
+}
+
+body.landing-model-frame .landing-header {
+  width: 100%;
+}
+
+body.landing-model-frame section,
+body.landing-model-frame > div:not(.landing-header),
+body.landing-model-frame > footer {
+  width: 100%;
+}
+
+/* index.html producción — marco 80 % con gutter #05A1B0 */
+html.landing-production-canvas {
+  --landing-frame-gutter: #05a1b0;
+  background-color: #05a1b0;
+}
+
+html.landing-production-canvas body.landing-model-frame {
+  border-left-color: #05a1b0;
+  border-right-color: #05a1b0;
+}
+
+.landing-page {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Bloques explicativos (secciones; −40% sobre escala legible) ── */
+.landing-page section p:not(.landing-no-highlight):not(.landing-contact-intro):not(#form-success p):not(#form-errors p),
+.landing-page section li,
+.landing-page section .grid p {
+  font-size: calc(1rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+.landing-page section p.text-xs,
+.landing-page section li.text-xs,
+.landing-page section .grid p.text-xs {
+  font-size: calc(0.75rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+}
+
+.landing-page section p.text-sm,
+.landing-page section li.text-sm,
+.landing-page section .grid p.text-sm {
+  font-size: calc(0.875rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+}
+
+.landing-page section p.text-lg,
+.landing-page section .grid p.text-lg {
+  font-size: calc(1.125rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+}
+
+.landing-page section p.text-xl,
+.landing-page section .grid p.text-xl {
+  font-size: calc(1.25rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+}
+
+.landing-page section p.text-md {
+  font-size: calc(1rem * var(--landing-readable-scale) * var(--landing-explanatory-scale));
+}
+
+/* Intro de contacto — naranja, +20% y negrita */
+.landing-contact-intro {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 52rem;
+  font-size: calc(1rem * var(--landing-readable-scale) * var(--landing-explanatory-scale) * 1.2);
+  font-weight: 700;
+  line-height: 1.7;
+  color: #ffffff;
+  background-color: #ec9942;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  padding: 0.85em 1.1em;
+  border-radius: 0.65rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.landing-contact-intro.text-md {
+  font-size: calc(1rem * var(--landing-readable-scale) * var(--landing-explanatory-scale) * 1.2);
+}
+
+.landing-page footer p,
+.landing-page footer span,
+.landing-page footer a {
+  font-size: calc(0.75rem * var(--landing-readable-scale));
+}
+
+/* Destacar texto legible dentro de secciones (no formulario ni alerts) */
+.landing-page section p:not(.landing-no-highlight):not(.landing-contact-intro):not(#form-success p):not(#form-errors p),
+.landing-page section li {
+  padding: 0.7em 0.95em;
+  border-radius: 0.65rem;
+  background: rgba(248, 250, 252, 0.97);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+}
+
+.landing-page.bg-slate-950 section p:not(.landing-no-highlight),
+.landing-page.bg-slate-950 section li,
+.landing-page.text-white section:not(#contacto) p:not(.landing-no-highlight),
+.landing-page.text-white section:not(#contacto) li {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(71, 85, 105, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.landing-form p,
+.landing-form #form-success,
+.landing-form #form-errors {
+  padding: inherit;
+  background: inherit;
+  border: inherit;
+  box-shadow: inherit;
+}
+
+/* Tarjetas y bloques: más aire para que el texto no se corte */
+.landing-page section .grid > div,
+.landing-page section [class*='rounded-'] > p:only-child {
+  overflow: visible;
+}
+
+.landing-page section .grid > div {
+  padding: 0.35rem 0.25rem;
+}
+
+/* ── Cabecera: logo y menú ── */
+.landing-header .landing-logo {
+  height: calc(2.75rem * var(--landing-readable-scale));
+  width: auto;
+  object-fit: contain;
+}
+
+.landing-header .landing-logo--lg {
+  height: calc(3rem * var(--landing-readable-scale));
+}
+
+.landing-header nav a,
+.landing-header .landing-nav-cta {
+  font-size: calc(0.75rem * var(--landing-readable-scale));
+  padding: 0.35em 0.15em;
+  line-height: 1.4;
+}
+
+.landing-header .landing-mobile-nav a {
+  font-size: calc(0.875rem * var(--landing-readable-scale));
+  padding: 0.4em 0.15em;
+  line-height: 1.45;
+}
+
+.landing-header .landing-mobile-nav .landing-nav-cta {
+  font-size: calc(0.75rem * var(--landing-readable-scale));
+}
+
+/* ── Sección contacto: ancho +30% ── */
+.landing-page #contacto > div.max-w-2xl {
+  max-width: min(100%, calc(42rem * var(--landing-form-width-scale)));
+}
+
+.landing-page #contacto > div.max-w-3xl {
+  max-width: min(100%, calc(48rem * var(--landing-form-width-scale)));
+}
+
+.landing-page #contacto > div:not([class*='max-w']) {
+  max-width: min(100%, calc(42rem * var(--landing-form-width-scale)));
+}
+
+.landing-page #contacto .landing-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Formulario de contacto ── */
+.landing-form label {
+  font-size: calc(0.75rem * var(--landing-readable-scale));
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.45em;
+}
+
+.landing-form input,
+.landing-form select,
+.landing-form textarea {
+  font-size: calc(0.875rem * var(--landing-readable-scale));
+  min-height: calc(2.75rem * var(--landing-readable-scale));
+  padding: calc(0.75rem * 1.15) calc(1rem * 1.15);
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 1.45;
+}
+
+.landing-form textarea {
+  min-height: calc(5.5rem * var(--landing-readable-scale));
+}
+
+.landing-form button[type='submit'],
+.landing-form .landing-form-submit {
+  font-size: calc(0.875rem * var(--landing-readable-scale));
+  padding: calc(1rem * 1.15) calc(1.25rem * 1.15);
+}
+
+.landing-form .landing-form-hint,
+.landing-form #form-errors,
+.landing-form #form-success {
+  font-size: calc(0.875rem * var(--landing-readable-scale));
+}
+
+/* Selector de versiones */
+.landing-page--versiones p {
+  font-size: calc(0.875rem * var(--landing-readable-scale));
+}
+
+.landing-page--versiones .landing-logo--versiones {
+  height: calc(3.5rem * var(--landing-readable-scale));
+}
+
+/* Bloque «El Entregable Crítico» (index) — sin reducción explicativa */
+.landing-dossier-outer {
+  background-color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.landing-dossier-inner {
+  background-color: #ec9942;
+  width: 75%;
+  max-width: 75%;
+  text-align: center;
+}
+
+.landing-dossier-inner > span {
+  display: inline-block;
+}
+
+.landing-dossier-inner h2,
+.landing-dossier-inner p,
+.landing-dossier-bullets {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.landing-dossier-inner p.landing-dossier-copy {
+  font-size: calc(1.125rem * var(--landing-readable-scale) * 1.2);
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.landing-dossier-bullets {
+  font-size: calc(0.75rem * var(--landing-readable-scale));
+}
+
+.landing-dossier-bullets > div,
+.landing-dossier-bullets > a {
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-weight: 700;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.landing-dossier-bullets > a:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* v3 Institucional — paneles naranja y cintillo acotado al header */
+.landing-v3 .landing-v3-cintillo {
+  width: 100%;
+  max-width: 80rem;
+}
+
+.landing-v3 .landing-v3-text-panel {
+  background-color: #ff911a !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  padding: 0.75em 1em;
+  border-radius: 0.65rem;
+}
+
+.landing-v3 #solucion .landing-v3-text-panel {
+  color: #ffffff !important;
+}
+
+.landing-v3 .landing-v3-dossier-copy {
+  font-size: calc(1.125rem * var(--landing-readable-scale) * var(--landing-explanatory-scale) * 1.2);
+}

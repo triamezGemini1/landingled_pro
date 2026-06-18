@@ -3,6 +3,9 @@
     const apiUrl = script
         ? new URL('api/submit-solicitud.php', script.src).href
         : 'api/submit-solicitud.php';
+    const estadosUrl = script
+        ? new URL('api/estados.php', script.src).href
+        : 'api/estados.php';
 
     const form = document.getElementById('cotizar-form');
     const errorsBox = document.getElementById('form-errors');
@@ -12,6 +15,8 @@
     const submitSpinner = document.getElementById('form-submit-spinner');
 
     if (!form || !errorsBox || !submitBtn) return;
+
+    const estadoSelect = document.getElementById('estadoId');
 
     const escapeHtml = (str) =>
         String(str)
@@ -27,6 +32,44 @@
         errorsBox.innerHTML = `<ul class="list-disc pl-5">${items}</ul>`;
         errorsBox.classList.remove('hidden');
     };
+
+    function cargarEstados() {
+        if (!estadoSelect) return;
+        fetch(estadosUrl)
+            .then(function (r) {
+                return r.text().then(function (text) {
+                    var data = null;
+                    if (text) {
+                        try {
+                            data = JSON.parse(text);
+                        } catch (parseErr) {
+                            throw new Error('Respuesta inválida del servidor (HTTP ' + r.status + ').');
+                        }
+                    } else if (!r.ok) {
+                        throw new Error('El servidor respondió vacío (HTTP ' + r.status + '). Revise .env o config.local.php en producción.');
+                    }
+                    return { ok: r.ok, data: data };
+                });
+            })
+            .then(function (result) {
+                var data = result.data;
+                if (!result.ok || !data || !data.ok || !data.estados || !data.estados.length) {
+                    var msg = (data && data.detail) ? data.detail : ((data && data.error) ? data.error : 'No se pudieron cargar los estados');
+                    throw new Error(msg);
+                }
+                estadoSelect.innerHTML = '<option value="">Seleccionar estado...</option>' +
+                    data.estados.map(function (e) {
+                        var nombre = e.nombre.charAt(0) + e.nombre.slice(1).toLowerCase();
+                        return '<option value="' + e.id + '">' + escapeHtml(nombre) + '</option>';
+                    }).join('');
+            })
+            .catch(function (err) {
+                estadoSelect.innerHTML = '<option value="">Error al cargar estados</option>';
+                showErrors(['No se pudieron cargar los estados. ' + (err.message || 'Revise la configuración de la base de datos en el servidor.')]);
+            });
+    }
+
+    cargarEstados();
 
     const setLoading = (loading) => {
         submitBtn.disabled = loading;
@@ -64,6 +107,7 @@
         const nombreEmpresa = document.getElementById('nombreEmpresa');
         const nombreContacto = document.getElementById('nombreContacto');
         const tamanoNomina = document.getElementById('tamanoNomina');
+        const estadoId = document.getElementById('estadoId');
         const telefono = document.getElementById('telefono');
         const correo = document.getElementById('correo');
         const comentarios = document.getElementById('comentariosAdicionales');
@@ -75,6 +119,7 @@
         if (!nombreEmpresa.value.trim()) errors.push('El nombre de la empresa es obligatorio.');
         if (!nombreContacto.value.trim()) errors.push('El nombre y cargo del contacto es obligatorio.');
         if (!tamanoNomina.value) errors.push('Selecciona el tamaño estimado de la nómina.');
+        if (!estadoId || !estadoId.value) errors.push('Selecciona el estado o región de la empresa.');
         if (!telefono.value.trim() || telefonoDigits.length < 8) {
             errors.push('Ingresa un teléfono válido (mínimo 8 dígitos).');
         }
@@ -99,6 +144,7 @@
             nombreEmpresa: nombreEmpresa.value.trim(),
             contacto: nombreContacto.value.trim(),
             tamanoNomina: tamanoNomina.value,
+            estadoId: parseInt(estadoId.value, 10),
             telefono: telefono.value.trim(),
             correo: correo.value.trim(),
             comentariosAdicionales: comentariosValue || null,

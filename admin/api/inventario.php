@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
-$isMultipart = str_contains($contentType, 'multipart/form-data');
+$isMultipart = strpos($contentType, 'multipart/form-data') !== false;
 
 if ($isMultipart) {
     $payload = $_POST;

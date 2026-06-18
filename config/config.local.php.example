@@ -1,7 +1,8 @@
 <?php
 /**
- * Copia este archivo como config.local.php y completa tus credenciales.
- * NUNCA subas config.local.php a repositorios públicos.
+ * Opción A: copie este archivo como config.local.php
+ * Opción B: use .env en la raíz (copie .env.example) — .env tiene prioridad si ambos existen
+ * NUNCA subas config.local.php ni .env a repositorios públicos.
  */
 return [
     'db' => [
@@ -24,6 +25,25 @@ return [
     'admin' => [
         'username' => 'admin',
         'password' => 'cambiar_esta_clave_segura',
+        'email' => 'laestaciondeldomino@gmail.com',
+    ],
+    'telegram' => [
+        // Token del bot de Telegram (@BotFather)
+        'bot_token' => '',
+    ],
+    'push' => [
+        // Claves VAPID para Web Push (generar con: npx web-push generate-vapid-keys)
+        'vapid_public' => '',
+        'vapid_private' => '',
+        'vapid_subject' => 'mailto:laestaciondeldomino@gmail.com',
+    ],
+    'notificaciones' => [
+        // Horas entre recordatorios de solicitudes pendientes
+        'intervalo_recordatorio_horas' => 24,
+    ],
+    'cron' => [
+        // Secreto para ejecutar cron/revisar-pendientes.php
+        'secret' => 'cambiar_secreto_cron_seguro',
     ],
     'app' => [
         'timezone' => 'America/Caracas',

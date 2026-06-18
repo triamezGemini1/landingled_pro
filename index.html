@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth landing-model-canvas landing-production-canvas">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,32 +13,18 @@
     <meta name="twitter:title" content="La Estación del Dominó | Soluciones Corporativas LOPCYMAT">
     <meta name="twitter:description" content="Torneos de dominó de alto rendimiento para empresas. Blindaje legal ante INPSASEL con Dossier de Cumplimiento Recreativo llave en mano.">
     <meta name="twitter:image" content="assets/logo5.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            red: '#e11d48',
-                            black: '#000000'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <script src="assets/js/lucide.min.js" defer></script>
 </head>
-<body class="bg-white text-slate-900 font-sans antialiased">
+<body class="landing-page landing-model-frame bg-white text-slate-900 antialiased">
 
-    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
+    <header class="landing-header bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#" class="shrink-0">
                 <img
                     src="assets/logo5.png"
                     alt="La Estación del Dominó"
-                    class="h-12 w-auto object-contain"
+                    class="landing-logo landing-logo--lg w-auto object-contain"
                     loading="eager"
                 />
             </a>
@@ -49,7 +35,7 @@
                 <a href="#autoridad" class="hover:text-brand-red transition-all">Trayectoria</a>
             </nav>
             <div class="flex items-center gap-3">
-                <a href="#contacto" class="hidden md:inline-flex bg-brand-red text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg hover:bg-brand-black hover:scale-105 transition-all">
+                <a href="#contacto" class="landing-nav-cta hidden md:inline-flex bg-brand-red text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg hover:bg-brand-black hover:scale-105 transition-all">
                     Cotizar
                 </a>
                 <button
@@ -65,7 +51,7 @@
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
-            <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3 text-sm font-bold uppercase tracking-widest text-slate-900">
+            <nav class="landing-mobile-nav max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3 text-sm font-bold uppercase tracking-widest text-slate-900">
                 <a href="#problema" class="mobile-nav-link py-2 hover:text-brand-red transition-all">El Dilema</a>
                 <a href="#solucion" class="mobile-nav-link py-2 hover:text-brand-red transition-all">La Solución</a>
                 <a href="#legal" class="mobile-nav-link py-2 hover:text-brand-red transition-all">Blindaje Legal</a>
@@ -220,19 +206,19 @@
 
     <section id="legal" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-800 rounded-3xl shadow-xl overflow-hidden text-white p-8 sm:p-12 lg:p-16 relative">
-                <div class="max-w-3xl space-y-6 relative z-10">
+            <div class="landing-dossier-outer rounded-3xl shadow-xl overflow-hidden text-white p-8 sm:p-12 lg:p-16 relative">
+                <div class="landing-dossier-inner space-y-6 relative z-10 rounded-2xl p-6 sm:p-8">
                     <span class="bg-brand-red text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">El Entregable Crítico</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
                         Tu Escudo Técnico ante las Auditorías de la LOPCYMAT
                     </h2>
-                    <p class="text-md sm:text-lg text-slate-200 leading-relaxed">
-                        Al concluir el evento, tu gerencia no recibe fotos genéricas o informales. Te hacemos entrega formal del <strong>Dossier de Cumplimiento Recreativo</strong>, un documento técnico-legal llave en mano que recopila de manera infalible la métrica exacta exigida por la ley ante cualquier fiscalización del <strong class="text-white">INPSASEL</strong>.
+                    <p class="landing-no-highlight landing-dossier-copy text-md sm:text-lg leading-relaxed">
+                        Al concluir el evento, tu gerencia no recibe fotos genéricas o informales. Te hacemos entrega formal del <strong>Dossier de Cumplimiento Recreativo</strong>, un documento técnico-legal llave en mano que recopila de manera infalible la métrica exacta exigida por la ley ante cualquier fiscalización del <strong>INPSASEL</strong>.
                     </p>
-                    <div class="grid sm:grid-cols-3 gap-4 pt-4 text-xs font-semibold">
-                        <div class="flex items-center gap-2 bg-white/5 p-3 rounded-lg"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Resultados Web de la FVD</div>
-                        <div class="flex items-center gap-2 bg-white/5 p-3 rounded-lg"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Estadísticas de Participación</div>
-                        <div class="flex items-center gap-2 bg-white/5 p-3 rounded-lg"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Evidencia Fotográfica Oficial</div>
+                    <div class="landing-dossier-bullets grid sm:grid-cols-3 gap-4 pt-4 text-xs">
+                        <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-3 rounded-lg hover:opacity-90 transition-opacity"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Resultados Web de la FVD</a>
+                        <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-3 rounded-lg hover:opacity-90 transition-opacity"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Estadísticas de Participación</a>
+                        <a href="https://laestaciondeldominohoy.com/mistorneos_fvd/public/landing-spa.php" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-3 rounded-lg hover:opacity-90 transition-opacity"><i data-lucide="check-circle-2" class="text-brand-red w-4 h-4 shrink-0"></i> Evidencia Fotográfica Oficial</a>
                     </div>
                 </div>
             </div>
@@ -264,11 +250,11 @@
                 <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                     Agenda un Diagnóstico Logístico de 5 Minutos
                 </h2>
-                <p class="text-md text-slate-600">
-                    Déjanos los datos básicos de tu institución y diseñamos la escala de integración exacta a la medida de tu nómina.
+                <p class="landing-contact-intro text-md">
+                    Déjenos los datos básicos de su institución y diseñaremos la escala de integración exacta a la medida de su nómina. Si tiene algún requerimiento específico, por favor indíquelo para considerarlo y dar respuesta apropiada.
                 </p>
             </div>
-            <form id="cotizar-form" class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6" novalidate>
+            <form id="cotizar-form" class="landing-form bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6" novalidate>
                 <div id="form-errors" class="hidden bg-slate-100 border border-slate-200 text-slate-900 p-4 rounded-xl text-sm"></div>
                 <div id="form-success" class="hidden bg-slate-900 text-white p-6 rounded-xl text-sm text-center space-y-2">
                     <i data-lucide="check-circle" class="w-8 h-8 text-brand-red mx-auto"></i>
@@ -296,13 +282,21 @@
                         </select>
                     </div>
                     <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Estado / Región de la Empresa</label>
+                        <select id="estadoId" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-brand-red focus:outline-none text-sm transition-all" required>
+                            <option value="">Cargando estados...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Teléfono Corporativo / WhatsApp</label>
                         <input id="telefono" type="tel" placeholder="Ej. +58 412..." class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-brand-red focus:outline-none text-sm transition-all" required>
                     </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Correo Electrónico Institucional</label>
-                    <input id="correo" type="email" placeholder="gerencia@empresa.com" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-brand-red focus:outline-none text-sm transition-all" required>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Correo Electrónico Institucional</label>
+                        <input id="correo" type="email" placeholder="gerencia@empresa.com" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-brand-red focus:outline-none text-sm transition-all" required>
+                    </div>
                 </div>
                 <div>
                     <label for="comentariosAdicionales" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">

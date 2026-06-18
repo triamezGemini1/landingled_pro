@@ -75,6 +75,8 @@ require __DIR__ . '/includes/header.php';
                 <div><dt class="text-neutral-500 text-xs uppercase font-bold">Nómina</dt><dd><?= htmlspecialchars($solicitud['tamano_nomina_label']) ?></dd></div>
                 <div><dt class="text-neutral-500 text-xs uppercase font-bold">Recibida</dt><dd><?= htmlspecialchars($solicitud['created_at']) ?></dd></div>
                 <div><dt class="text-neutral-500 text-xs uppercase font-bold">Próximo seguimiento</dt><dd><?= htmlspecialchars($solicitud['proximo_seguimiento'] ?? '—') ?></dd></div>
+                <div><dt class="text-neutral-500 text-xs uppercase font-bold">Estado / región</dt><dd><?= htmlspecialchars($solicitud['estado_nombre'] ?? '—') ?></dd></div>
+                <div><dt class="text-neutral-500 text-xs uppercase font-bold">Operador asignado</dt><dd><?= htmlspecialchars($solicitud['asignado_a'] ?? 'Sin asignar') ?></dd></div>
             </dl>
 
             <?php if ($solicitud['comentarios']): ?>

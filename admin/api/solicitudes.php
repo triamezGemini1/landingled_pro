@@ -18,6 +18,12 @@ if (!empty($_GET['q'])) {
     $filtros['q'] = (string) $_GET['q'];
 }
 
+if (!adminEsGeneral()) {
+    $filtros['usuario_id'] = adminUsuarioId();
+    $filtros['rol'] = adminRol();
+    $filtros['estado_usuario_id'] = adminEstadoId();
+}
+
 try {
     $solicitudes = $service->listar($filtros);
     $etiquetasEstado = SolicitudService::etiquetasEstado();
@@ -36,6 +42,10 @@ try {
             'prioridad' => $row['prioridad'],
             'prioridad_label' => $etiquetasPrioridad[$row['prioridad']] ?? $row['prioridad'],
             'proximo_seguimiento' => $row['proximo_seguimiento'],
+            'asignado_usuario_id' => isset($row['asignado_usuario_id']) ? (int) $row['asignado_usuario_id'] : null,
+            'asignado_nombre' => $row['asignado_nombre'] ?? $row['asignado_a'] ?? null,
+            'estado_id' => isset($row['estado_id']) ? (int) $row['estado_id'] : null,
+            'estado_nombre' => $row['estado_nombre'] ?? null,
             'created_at' => $row['created_at'],
         ];
     }, $solicitudes);

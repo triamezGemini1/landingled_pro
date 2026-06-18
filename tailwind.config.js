@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 const config = {
-  content: ['./src/**/*.{html,js}', './index.html', './versiones.html'],
+  content: ['./src/**/*.{html,js}', './index.html', './versiones.html', './form-handler.js'],
   theme: {
     extend: {
       colors: {
